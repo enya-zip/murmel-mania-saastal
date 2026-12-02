@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://murmel-mania-saastal.higgsfield.app/sitemap.xml

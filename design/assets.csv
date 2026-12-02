@@ -1,0 +1,10 @@
+id,role,type,description,size/ratio,style line ref,source
+cover,portrait start screen,image,marmot alpine leap,2k 9:16,style-1,generate
+launch,launch card and OG,image,marmot alpine leap landscape,2k 3:2,style-1,generate
+hero,animated player sprite,image,chestnut hiking marmot,1k 1:1,style-1,generate
+rock,landing platform sprite,image,alpine mossy rock platform,1k 1:1,style-1,generate
+background,parallax game world,image,Saastal inspired alpine valley,2k 9:16,style-1,generate
+bridge,moving platform sprite,image,wooden alpine platform,1k 1:1,style-1,generate
+music,background soundtrack,audio,original alpine adventure with acoustic instruments,192 seconds,audio-2,authored-score
+jump,jump feedback,audio,soft bouncy whoosh,1 second,audio-1,authored-web-audio
+whistle,slow motion ability,audio,marmot whistle,1 second,audio-1,authored-web-audio

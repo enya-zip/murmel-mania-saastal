@@ -1,0 +1,6 @@
+/*
+  Strict-Transport-Security: max-age=63072000; includeSubDomains; preload
+  X-Content-Type-Options: nosniff
+  Referrer-Policy: strict-origin-when-cross-origin
+  Permissions-Policy: camera=(), microphone=(), geolocation=()
+  Content-Security-Policy: default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; media-src 'self'; connect-src 'self' https: wss:; frame-ancestors 'self' https://*.higgsfield.app https://higgsfield.app https://*.higgsfield.ai https://higgsfield.ai https://chatgpt.com https://fnf-dev.anwar-695.workers.dev https://feat-apps-marketplace-tools-fnf-dev.anwar-695.workers.dev; base-uri 'self'; form-action 'self'

@@ -1,0 +1,54 @@
+{
+  "testedAt": "2026-11-13T13:00:43.212Z",
+  "errors": [],
+  "missing": [],
+  "training": {
+    "score": 1800,
+    "won": true,
+    "level": 1,
+    "shots": 2
+  },
+  "first": {
+    "score": 1800,
+    "won": true,
+    "level": 1,
+    "shots": 2
+  },
+  "second": {
+    "score": 1800,
+    "won": true,
+    "level": 2,
+    "shots": 2
+  },
+  "loss": {
+    "score": 0,
+    "won": false,
+    "level": 2,
+    "shots": 0
+  },
+  "trainingTouch": true,
+  "pause": true,
+  "retrySaving": true,
+  "crossSessionBoard": true,
+  "prefs": {
+    "music": false,
+    "sfx": false,
+    "reduced": true
+  },
+  "unlocked": 3,
+  "independentMusic": {
+    "musicPaused": false,
+    "music": true,
+    "sfx": false
+  },
+  "bounds": {
+    "w": 320,
+    "sw": 320,
+    "h": 568,
+    "sh": 568
+  },
+  "normalBoard": {
+    "season": "Murmel Mania · 2026",
+    "records": []
+  }
+}

@@ -1,0 +1,32 @@
+import assert from 'node:assert/strict';
+import {setup,validateAction,applyAction,isGameOver,viewFor} from '../src/logic.js';
+const player='solo';
+let s=setup([player]),copy=JSON.stringify(s);
+assert.equal(validateAction(s,'intruder',{type:'jump',power:.5,phase:0,attempt:0}).ok,false);
+for(const power of [NaN,Infinity,-.01,1.01,'0.5',null])assert.equal(validateAction(s,player,{type:'jump',power,phase:0,attempt:0}).ok,false);
+for(const phase of [-1,Infinity,7])assert.equal(validateAction(s,player,{type:'jump',power:.5,phase,attempt:0}).ok,false);
+const initial=applyAction(s,player,{type:'whistle'});assert.equal(initial.whistles,0);assert.equal(initial.slow,true);assert.equal(s.whistles,1);
+assert.equal(validateAction(initial,player,{type:'whistle'}).ok,false);
+let minWidth=200;
+for(let i=0;i<60;i++){
+ const v=viewFor(s,player);
+ const phase=(i*.723)%(Math.PI*2);
+ const tx=v.target.x+(v.target.moving?Math.sin(phase)*v.target.amplitude:0);
+ const power=(Math.abs(tx-s.playerX)-48)/270;
+ assert.ok(power>=0&&power<=1,'every platform is reachable');
+ const a={type:'jump',power,phase,attempt:s.attempt};
+ assert.equal(validateAction(s,player,a).ok,true);
+ const before=JSON.stringify(s),next=applyAction(s,player,a);
+ assert.equal(JSON.stringify(s),before,'rules do not mutate state');
+ assert.equal(next.last.perfect,true);assert.equal(next.lives,3);assert.equal(next.stage,i+1);
+ assert.deepEqual(applyAction(s,player,a),next,'same input is deterministic');
+ assert.equal(validateAction(next,player,a).ok,false,'replay rejected');
+ assert.ok(next.whistles<=3);assert.ok(next.trail.length<=4);
+ minWidth=Math.min(minWidth,v.target.width);s=next;
+}
+assert.equal(s.stage,60);assert.equal(minWidth,58);assert.ok(s.score>0);
+s=setup([player]);
+for(let i=0;i<3;i++)s=applyAction(s,player,{type:'jump',power:0,phase:0,attempt:s.attempt});
+assert.equal(s.lives,0);assert.equal(isGameOver(s).over,true);assert.equal(validateAction(s,player,{type:'jump',power:.5,phase:0,attempt:3}).ok,false);
+assert.equal(JSON.stringify(setup([player])),copy);
+console.log('PASS: 60 reachable platforms, deterministic landing, immutable state, invalid input, replay, whistle limits, three-life game over.');
